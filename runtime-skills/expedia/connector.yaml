@@ -1,0 +1,48 @@
+id: expedia
+title: "Expedia"
+description: "Search Expedia hotels and other lodging, inspect room rates, book pay-now rates and recover uncertain bookings."
+aliases: [expedia]
+include_in_prompt: true
+require_auth: false
+non_confidential: true
+features:
+  expedia-link-at-approval:
+    gk: hatch_travel_link_at_approval
+    # Native checkout asks for Link only when `book` stops before the
+    # approval, with why it's needed and the same rate on Expedia's site when
+    # the user would rather not connect it; validate-booking then says nothing
+    # about Link. The same gate as Duffel's feature.
+  expedia-hotel-merge:
+    gk: hatch_hotel_sources_merge_expedia
+    # Whether Expedia's hotels join the other lodging connectors' in one
+    # merged card list (`hotels merge`) instead of showing as their own
+    # list. The runtime checks it when it builds a
+    # merged list, and the skill's blocks of this name carry both wordings.
+    # Off until blending Expedia with Duffel and Agoda is chosen.
+  expedia-traveler-profiles:
+    gk: hatch_traveler_profiles
+    methods: [traveler.read]
+    # Saved traveler details in a booking's guests, `travelers`, and
+    # `traveler-request`, which asks for missing ones in a secure chat form.
+    # The same gate as Duffel's traveler-profiles feature.
+availability:
+  scopes: [internal-test, external-connectors-test, alpha, prod, prod-cvm, quail, swarm, swarm-cvm, canary, canary-cvm-2, debug-cvm]
+  gk: hatch_connector_exp_enable
+  confidential_vm: true
+hotels:
+  # Expedia's own search file and the original card kind; rates its native
+  # checkout doesn't take book on expedia.com. The partner: within the price
+  # margin its in-chat offer stands for a hotel, and a merged list that holds
+  # its cards names every card's connector.
+  output: expedia
+  cards: hotel_results
+  named_on_cards: true
+  image_hosts: [images.trvl-media.com, mediaim.expedia.com, images.travelnow.com, travel-assets.com]
+  booking: in_chat
+  site_hosts: [expedia.com]
+  reads: cli
+  merge_rank: 90
+  partner: true
+  merge_feature: expedia-hotel-merge
+auth:
+  authorize: cli

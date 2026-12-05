@@ -1,0 +1,78 @@
+id: facebook_cli
+title: "Facebook"
+description: "Read the user's Facebook friends, profiles, timelines, posts, comments, reactions, feeds, stories, groups, events and saved items, post and comment as the user, including in their Groups, approve or decline pending posts, membership requests and participation requests, and approve or delete spam in Groups they administer or moderate, report insights and publish or schedule posts on Facebook Pages they manage, with posting ideas, stories, followers, earnings and payouts, moderation and Facebook's creator and Page policies, buy and sell on Marketplace, and shop products shown in Reels."
+aliases: [facebook-cli, facebook_cli, facebook-marketplace, facebook_marketplace]
+wire_id: facebook
+include_in_prompt: true
+sites: [facebook.com]
+features:
+  marketplace-availability:
+    gk: hatch_fb_connector_marketplace_test
+    methods: [marketplace.listing.availability]
+  facebook-post-editing:
+    gk: hatch_fb_connector_post_editing_test
+    files: [references/editing-posts.md]
+  facebook-group-moderation:
+    gk: hatch_fb_connector_group_moderation_test
+    description_phrase: ", approve or decline pending posts, membership requests and participation requests, and approve or delete spam in Groups they administer or moderate"
+    files: [references/groups-moderation.md]
+    methods: [groups.moderate]
+  facebook-reactions:
+    gk: hatch_fb_connector_reactions_test
+    files: [references/writing-reactions.md]
+    methods: [reaction.write]
+  facebook-group-moderation-batch2:
+    gk: hatch_fb_connector_group_moderation_batch2
+  facebook-group-posts:
+    gk: hatch_fb_connector_media_publishing_test
+    description_phrase: ", including in their Groups"
+    methods: [groups.posts.create_and_edit]
+  facebook-profile-media:
+    gk: hatch_fb_connector_media_publishing_test
+  facebook-pages-tranche2:
+    gk: hatch_fb_connector_pages_tranche2
+    description_phrase: ", with posting ideas, stories, followers, earnings and payouts, moderation and Facebook's creator and Page policies"
+    files:
+      - references/followers.md
+      - references/pages-comments.md
+      - references/pages-inspiration.md
+      - references/pages-monetization.md
+      - references/pages-rights-and-guidance.md
+      - references/pages-stories.md
+    methods:
+      - pages.creator.read
+      - pages.monetization.read
+      - pages.stories.write
+      - pages.comments.write
+  facebook-creators-metrics:
+    gk: hatch_fb_connector_pages_tranche2
+  facebook-pages-tranche2-monetization:
+    gk: hatch_fb_connector_pages_tranche2_monetization
+    description_phrase: "earnings and payouts,"
+    files: [references/pages-monetization.md]
+    methods: [pages.monetization.read]
+  facebook-pages-tranche2-story-delete:
+    gk: hatch_fb_connector_pages_tranche2_story_delete
+  marketplace-needs-attention:
+    gk: hatch_fb_connector_marketplace_test
+  marketplace-group-posting:
+    gk: hatch_fb_connector_marketplace_test
+  facebook-prosumers-combined:
+    gk: hatch_fb_connector_prosumers_combined_nov_2026
+  social-skill-improvements-nov-2026:
+    gk: hatch_fb_connector_prosumers_combined_nov_2026
+  marketplace-listing-visibility:
+    gk: hatch_fb_connector_marketplace_test
+  marketplace-listing-renew:
+    gk: hatch_fb_connector_marketplace_test
+    methods: [marketplace.listing.renew]
+onboarding: true
+non_confidential: true
+availability:
+  confidential_vm: true
+auth:
+  confidential_vm_consent: true
+sync:
+  fetch_kind: connector_sync_facebook_marketplace
+  cadence_minutes: 60
+  read_methods: [facebook.search]
