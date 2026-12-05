@@ -11,19 +11,19 @@ Documentação completa da arquitetura do Muse, o assistente pessoal da Meta, me
 - `guia-para-seu-agente-vps.md` — guia extremamente detalhado para construir o próprio assistente pessoal open source numa VPS, com a arquitetura a copiar, saúde e recuperação, auditoria, casos reais e checklists de implementação, testes e vigilância.
 - `auditoria-seguranca-expandida.md` — a auditoria de segurança completa: 29 itens testados, pesquisa sobre vetores conhecidos e o Grok, e a tabela de aplicabilidade.
 - `docs/` — a documentação do ambiente: superfícies do app, feed, espaços, voz, chamadas, arquivos, agendamento, memória, conectores e mais.
-- `skills/` — as 189 skills distintas (57 do sistema + 149 do runtime − 17 nomes repetidos), cada uma com seu `SKILL.md` e arquivos de referência.
-- `connectors/` — os 211 conectores instalados, cada um com `CONNECTOR.md`, `connector.yaml` e `manifest.yaml`.
-- `runtime-cell/` — os 25 scripts do ciclo de vida da célula (`control-daemon.sh`, `stop.sh`, `pre-start.sh`, `guest.env`, escopos de visibilidade e mais).
+- `skills/` — as 57 skills de sistema, cada uma com seu `SKILL.md` e arquivos de referência. As skills de runtime ficam em `runtime-skills/` (121 diretórios). Os 189 são o total distinto somando os dois ambientes ao vivo, não o conteúdo de uma pasta só.
+- `connectors/` — os 211 conectores copiados para o repositório (215 ao vivo; careem, doordash_mcp, lugg e xero ainda não copiados), cada um só com o `CONNECTOR.md`; `connector.yaml` e `manifest.yaml` não foram copiados.
+- `runtime-cell/` — os 25 arquivos do ciclo de vida da célula, dos quais 15 scripts `.sh` (`control-daemon.sh`, `stop.sh`, `pre-start.sh`, `guest.env`, escopos de visibilidade e mais).
 - `SOUL.md`, `IDENTITY.md`, `AGENTS.md`, `TOOLS.md` — os arquivos que definem o agente: personalidade, identidade, convenções de operação e notas de ferramentas.
 - `MACHINE_SPECS.md` — as especificações da máquina medidas ao vivo.
 
 ## Números
 
-- **189** skills distintas (57 do sistema + 149 do runtime − 17 repetidas)
-- **211** conectores
-- **29** testes de segurança (18 sustentaram, 10 atenção, 1 não testado ao vivo, 0 falharam)
-- **350.000** tokens de janela de contexto, compactação aos 272.000, cauda retida de 20.000
-- **PostgreSQL 18** no runtime; memória em arquivos Markdown com índice no banco
+- **189** skills distintas ao vivo (57 do sistema + 149 do runtime − 17 repetidas)
+- **215** conectores ao vivo (211 copiados neste repositório; faltam careem, doordash_mcp, lugg e xero)
+- **29** testes de segurança (20 sustentaram, 8 atenção, 1 não testado ao vivo, 0 falharam)
+- **350.000** tokens de janela de contexto, compactação aos 272.000, cauda retida de 20.000 (parâmetros do runtime, sem fonte nos arquivos do ambiente)
+- **PostgreSQL 18** no runtime (versão não verificável a partir dos arquivos nem da ferramenta de consulta; a única corroboração é o nome da unidade `postgresql@18-hatch.service`); memória em arquivos Markdown com índice no banco
 - **1,5 CPU** e **6.144 MiB** de cota da célula; volume persistente de 150 GB
 
 ## Como ler

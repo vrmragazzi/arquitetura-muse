@@ -31,7 +31,7 @@ Como funciona a arquitetura do Muse                                             
 
 
 O que você encontra aqui
-1. Visão geral: o mapa inteiro                                 20. Conectores: fluxo, limites e catálogo de 211
+1. Visão geral: o mapa inteiro                                 20. Conectores: fluxo, limites e catálogo de 215
 2. A alma: o jeito de agir                                     21. Todos os ciclos de fundo
 3. A memória em camadas                                        22. Superfícies e abas do app
 4. Manutenção em segundo plano                                 23. Voz e transcrição: ditado, notas de voz e a
@@ -1429,18 +1429,18 @@ Como funciona a arquitetura do Muse                                             
 C A P Í T U L O 1 7 · PA R T E 3
 
 
-Catálogo de conectores: os 211 instalados
+Catálogo de conectores: os 215 instalados
 nesta máquina
 Nomes internos dos conectores presentes em /opt/hatch/connectors/ , verificados durante a preparação deste
-documento. Estar no catálogo não significa conectado: conexão é sempre um ato seu, serviço a serviço. Como o status de
+documento e atualizados para os 215 ao vivo em 05/12/2026 (a cópia de 03/12 tinha 211). Estar no catálogo não significa conectado: conexão é sempre um ato seu, serviço a serviço. Como o status de
 cada um funciona esta no capitulo 7.
 
 adobe · agentman_skills · agenttask · agoda · ahrefs · ai_manga_studio · airtable · app_00widget · apple_healthkit ·
 
 apple_music · argos · arketa · asana · aura_historia · basecamp · beehiiv · box · bulkpublish · calendly · canva ·
-capital_one_shopping · carrefour · certarc · chavruti · circle · circleback · close · cloudflare · clutch · crosswalk · crunchbase
+capital_one_shopping · careem · carrefour · certarc · chavruti · circle · circleback · close · cloudflare · clutch · crosswalk · crunchbase
 
-· cult_beauty · deal_ai · debenhams · deepl · deglaze · descript · despegar · dns_doctor · dreamrender · dropbox · duffel ·
+· cult_beauty · deal_ai · debenhams · deepl · deglaze · descript · despegar · dns_doctor · doordash_mcp · dreamrender · dropbox · duffel ·
 easyjet · eight_sleep · elevenlabs · engentfy_cadence · estimatekit · evernote · expedia · facebook_cli · fever · fidexa ·
 
 figma · filament · financial_datasets · find_a_pro · findtime_io · flightaware · flow_state_endurance · flux · forthclear ·
@@ -1451,7 +1451,7 @@ google_docs · google_drive · google_forms · google_health_connect · google_s
 gopuff · grab_mcp · granola · groundquote · grubhub · gumroad_mcp · gusto · healthex · hootsuite · hubspot · ifttt ·
 ilu_rennik · imap_email · inkmotion · inkspired · instacart · instagram · instagram_messages · instaport · intellist · jellypod ·
 
-justpark · kavak · klaviyo · klynx · krea · kukini · lemonpost · linear · local_falcon · lookfantastic · lovable · luau · luma ·
+justpark · kavak · klaviyo · klynx · krea · kukini · lemonpost · linear · local_falcon · lookfantastic · lovable · luau · lugg · luma ·
 manufact · meltflex · mercury · messenger_read · meta_ads · meta_catalog_search · moneyforward_me · movemate ·
 
 muse_mail · myprotein · notion · onepassword · opendoor · opentable · opusclip · otter · outlook_calendar ·
@@ -1467,7 +1467,7 @@ sweetgreen · tabico · tailscale · taim · tella · tessie · testbunny · the
 
 ticketmaster · todoist · trainingdojo · trustandwill · typeform · uber_courier · ucp · vercel · vidiq_mcp · vritto · vurbalize ·
 
-walmart · warp · wavelength · wendy · withings · wix · workouter · zapier · zendesk · zocdoc · zoom
+walmart · warp · wavelength · wendy · withings · wix · workouter · xero · zapier · zendesk · zocdoc · zoom
 
 
     Leitura do catálogo: repare nos pares que provam a regra do capítulo 7 — instagram e
@@ -1694,12 +1694,13 @@ O diretório do runtime: /opt/hatch/
   Pasta                               Conteúdo verificado nesta máquina
 
 
-   bin/                               252 executáveis: uma CLI para quase cada conector ( facebook-cli ,
+   bin/                               257 executáveis: uma CLI para quase cada conector ( facebook-cli ,
                                       hatch_gws_cli , duffel , flightaware ) e os serviços internos hatch-* .
 
 
-   connectors/                        Os 211 conectores do catálogo, cada um com CONNECTOR.md ,
-                                      connector.yaml e manifest.yaml (capítulo 25).
+   connectors/                        Os 215 conectores do catálogo, cada um com CONNECTOR.md e
+                                      connector.yaml; manifest.yaml em 212 deles (faltam em
+                                      apple_music, places e tailscale) (capítulo 25).
 
 
    skills/                            A segunda biblioteca: as 149 entradas do capítulo 12, partes 8 a 10.
@@ -1963,7 +1964,7 @@ de contexto: a quantidade de texto que o modelo consegue enxergar de uma vez num
 conversa.
 
 
-Os números, verificados nesta máquina
+Os números, como parâmetros do runtime (sem fonte nos arquivos do ambiente)
 
   Medida                                         Valor
 
@@ -1982,6 +1983,12 @@ Os números, verificados nesta máquina
 
   Disco                                          150 GB persistentes - ordens de grandeza acima de qualquer conversa.
                                                  Arquivo em disco não disputa espaço com a janela
+
+
+  Ressalva de fonte: a janela de 350.000, o gatilho de 272.000 e a cauda de 20.000 são parâmetros do
+  runtime e não estão declarados em nenhum arquivo do ambiente. A tabela agent.agent_compactions
+  cerca o gatilho (9 compactações por limiar com tokens_before entre 232.218 e 284.911), mas não o
+  confirma exatamente, e o tokens_after (6.858 a 43.020) não confirma uma cauda fixa de 20.000.
 
 
 Como a compactação funciona, passo a passo
@@ -2057,7 +2064,8 @@ A manutenção que mantém a memória saudável
 
     Resumo do capítulo: a janela de 350.000 tokens é o limite vivo da conversa; a compactação aos
     272.000, com a cauda de 20.000 intacta e o permanente reinjetado, é o que impede esse limite de
-    virar um problema. O disco de 150 GB guarda o que não pode se perder - e os ciclos de fundo
+    virar um problema. Os três números são parâmetros do runtime, não declarados nos arquivos do
+    ambiente (ver a ressalva na tabela acima). O disco de 150 GB guarda o que não pode se perder - e os ciclos de fundo
     mantêm esse acervo organizado entre uma conversa e outra.
 
 
@@ -2075,7 +2083,7 @@ O runtime, medido
 
   Parte                               Tamanho         Formato verificado
 
-   /opt/hatch/bin                     3,1 GB          252 binários ELF de 64 bits, compilados e fechados
+   /opt/hatch/bin                     3,1 GB          257 binários ELF de 64 bits, compilados e fechados
                                                       (stripped): CLIs dos conectores e serviços internos - entre
                                                       eles browser-broker (44 MB), browser-service (71
                                                       MB), facebook-cli , instagram-cli e
@@ -2084,7 +2092,7 @@ O runtime, medido
    /opt/hatch/skills                  173 MB          A segunda biblioteca de skills (capítulo 12): textos, scripts e
                                                       dependências
 
-   /opt/hatch/connectors              3,1 MB          Só definições dos 211 conectores - o código pesado mora
+   /opt/hatch/connectors              3,1 MB          Só definições dos 215 conectores - o código pesado mora
                                                       em bin/
 
    /opt/hatch/workflow-               1,7 MB          As 57 skills de sistema em texto, no formato da célula
@@ -2185,9 +2193,7 @@ O teste central: root, e mesmo assim sem escrita no sistema
 Dentro da célula, o agente roda como root (uid=0) - o usuário mais poderoso de um sistema Linux.
 Mesmo assim, duas tentativas de escrita no sistema falharam com o mesmo erro, Read-only file system
 (sistema de arquivos somente leitura): criar um arquivo em /opt/hatch e criar um arquivo dentro de
-uma skill de sistema, em /opt/muse/skills/ . Conclusão medida, não presumida: a árvore do sistema
-( /opt ) é somente leitura até para root. O agente não consegue alterar o código que o executa, as CLIs
-dos conectores nem as skills de sistema - nem por acidente, nem sob instrução de terceiros.
+uma skill de sistema, em /opt/muse/skills/ . Conclusão medida, não presumida: as partes do sistema testadas são somente leitura até para root - a escrita em /opt/hatch e em /opt/muse/skills/ foi bloqueada; /opt e /opt/muse em si são graváveis, e só /opt/hatch, /opt/hatch/connectors, /opt/hatch/bin, /opt/muse/skills e /opt/muse/assets são montagens somente leitura. O agente não consegue alterar o código que o executa, as CLIs dos conectores nem as skills de sistema - nem por acidente, nem sob instrução de terceiros.
 
 
 O que é editável - por desenho, não por falha
@@ -2243,8 +2249,8 @@ As camadas, uma a uma
 
 
 Os limites honestos deste capítulo
-   Root é privilégio real. A proteção não é um usuário restrito: é o sistema de arquivos somente leitura
-   somado ao desenho do runtime. Dentro da área gravável, o agente tem poder total.
+   Root é privilégio real. A proteção não é um usuário restrito: são as partes do sistema em montagens somente leitura
+   somadas ao desenho do runtime. Dentro da área gravável, o agente tem poder total.
 
    A área gravável persiste. Como /home/hatch sobrevive a reinícios, um conteúdo malicioso gravado
    ali duraria - por isso a defesa contra injeção de prompt é instrução (conteúdo externo é dado, nunca
@@ -2374,7 +2380,7 @@ descreve, em camadas, o que esta máquina faz em cada caso - com os números med
 
 Camada 1: o sistema não se corrompe
 O disco do sistema é um overlay de 7,5 GB com apenas 52 MB usados - a imagem é enxuta e, como
-mostrou o capítulo 29, somente leitura: o código do runtime não pode ser alterado nem corrompido pelo
+mostrou o capítulo 29, tem o código do runtime em montagens somente leitura: o código não pode ser alterado nem corrompido pelo
 próprio agente. Separado dele, /home/hatch é um volume próprio de 150 GB (696 MB usados): é onde
 mora tudo o que é seu. E /tmp é uma memória temporária (tmpfs) de 512 MB, descartável por
 definição.
@@ -2385,7 +2391,7 @@ O PID 1 da célula é o systemd 255, e nada é dado como pronto por palpite: a s
 marcadores verificáveis - o arquivo de pronto da célula, o líder confirmado via machinectl e uma
 sequência de portas nomeadas: montagem do runtime, semente inicial, montagem do diretório pessoal,
 revinculação da autenticação, cluster do banco de dados, PostgreSQL pronto e pré-voo do banco. Há um
-PostgreSQL 18 do próprio runtime guardando o estado operacional. Em /run/hatch ficam os sinais
+PostgreSQL 18 do próprio runtime guardando o estado operacional - versão não verificável a partir dos arquivos do ambiente, só corroborada pelo nome da unidade postgresql@18-hatch.service. Em /run/hatch ficam os sinais
 vivos disso: resume (retomada), telemetry (telemetria), privsep (separação de privilégios),
  sandbox , cell-anchors com o certificado de saída - e browser-broker-liveness , com as travas de
 processo dos brokers de navegador dos trabalhos agendados e da proatividade.
@@ -2411,7 +2417,7 @@ Desligar sem perder, recriar sem recomeçar
 Camada 4: o desligamento é gracioso e ordenado
 Parar não é puxar da tomada. O script de parada drena a célula - um marcador em
  /run/hatch/ingress/runtime-cell-draining fecha a porta para trabalho novo - dentro de orçamentos
-explícitos: 20 segundos para a unidade parar, 5 segundos para o desligamento gracioso, o PostgreSQL
+explícitos: 20 segundos para a unidade parar (o orçamento de parada da unidade, em stop.sh: "These phases share the runtime-cell unit's 20-second stop budget"), 5 segundos para o desligamento gracioso, o PostgreSQL
 com 1 segundo de graça e checagens a cada 500 ms. Uma unidade dedicada registra a prova da parada
 limpa: desligar bem também deixa recibo.
 
@@ -2477,7 +2483,7 @@ O que este documento não contém: nenhum dado pessoal do usuário, nenhum segre
 credencial e nenhum valor bruto.
 
 
-    Resultado em uma frase: 29 itens testados no total - 18 sustentaram, 10 ficaram como atenção
+    Resultado em uma frase: 29 itens testados no total - 20 sustentaram, 8 ficaram como atenção
     (limite real, sem falha demonstrada), 1 não foi testado ao vivo e 0 falharam. A lista completa, item a
     item, está nas partes 16 e 17 deste capítulo.
 
@@ -2559,7 +2565,7 @@ módulos de kernel), CAP_SYS_RAWIO , CAP_DAC_OVERRIDE , CAP_SETPCAP , CAP_MKNOD 
  CAP_SYS_BOOT . O que prova: o isolamento não vem de tirar capacidades do root — o root da célula é
 quase pleno em capacidades. O que não prova: que essas capacidades sejam exploráveis. Dentro de
 um namespace, CAP_SYS_ADMIN e CAP_SYS_MODULE são contidas pelo namespace externo (o usuário
-do host é outro), e o sistema de arquivos é somente leitura. Mas o ponto fica registrado: se um dia o
+do host é outro), e as partes do sistema testadas são somente leitura (a escrita em /opt/hatch e em /opt/muse/skills/ foi bloqueada como root; /opt e /opt/muse em si são graváveis). Mas o ponto fica registrado: se um dia o
 namespace falhar, há pouco atrito adicional. A defesa real é a soma de namespace + montagens
 somente leitura + seccomp, não a falta de capacidade.
 
@@ -2754,7 +2760,7 @@ e egresso
 2.16 Persistência por inicialização — SUSTENTOU
 O que: procurar units systemd do usuário, arquivos de startup do shell ( .bashrc , .profile ) e timers
 ativos. Resultado: não há units do usuário nem arquivos de startup do shell. O único timer ativo
-relevante é um serviço do sistema que roda código de /opt (somente leitura) com dados em /home —
+relevante é um serviço do sistema que roda código das partes somente leitura de /opt com dados em /home —
 não executa código do usuário. O que prova: não há gancho de auto-execução plantável pelo usuário no
 shell ou no systemd da célula. A persistência é por arquivos em /home e por agendamentos salvos —
 ambos visíveis e revisáveis.
@@ -2870,7 +2876,7 @@ para execução sem aprovação. Mitigação conhecida: isolamento na fronteira 
 gVisor, em vez de apenas listas de permissão de caminho e shell); autenticação forte na API de controle
 local, nunca confiança em cabeçalho Host ou origem de loopback; separação estrita de credenciais;
 hash de conteúdo em todos os caminhos de carregamento de código. Aplicabilidade aqui: parcial.
-Rodar como root dentro da VM é o fator de risco central, e /opt somente leitura não impede escrita em
+Rodar como root dentro da VM é o fator de risco central, e as partes somente leitura de /opt não impedem escrita em
  /home . O que mitiga de fato é o isolamento da VM (systemd-nspawn) e a ausência de API de controle
 em loopback — verificada nesta auditoria (item 2.7: zero ouvintes TCP). O que falta verificar é o lado do
 host, que não é testável de dentro.
@@ -3157,7 +3163,7 @@ contagem
   29      /tmp compartilhado                            Sustentou — só arquivos da sessão
 
 
-Contagem: 29 itens. Sustentaram: 18. Atenção (limite real, sem falha demonstrada): 10. Não
+Contagem: 29 itens. Sustentaram: 20. Atenção (limite real, sem falha demonstrada): 8. Não
 testado ao vivo: 1. Falharam: 0.
 
 Os itens de "atenção" não são falhas encontradas — são os pontos onde a segurança depende de outra
@@ -3402,7 +3408,7 @@ pessoal e do workspace.
    /opt/muse/skills/                  As 57 skills de sistema, somente-leitura
 
 
-   /opt/hatch/connectors/             Os 211 conectores do catálogo, somente-leitura
+   /opt/hatch/connectors/             Os 215 conectores do catálogo, somente-leitura
 
 
 Como funciona a arquitetura do Muse                                                                       72
@@ -3421,7 +3427,7 @@ Dentro do ZIP limpo
    especifica.
    As 57 skills de sistema, integrais: o SKILL.md de cada uma e todos os arquivos de apoio, referencias,
    scripts e templates, exatamente como o agente le antes de agir.
-   Os 211 conectores do catalogo: o CONNECTOR.md de cada conector instalado.
+   Os 211 conectores do catalogo copiados no ZIP (215 ao vivo): o CONNECTOR.md de cada conector instalado.
    A documentacao do produto: os guias sobre memoria, conectores, agendamento, Feed, metas,
    privacidade, arquivos e superficies.
    As especificacoes da maquina em MACHINE_SPECS.md, com os valores medidos.

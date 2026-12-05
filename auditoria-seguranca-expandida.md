@@ -36,7 +36,7 @@ Cada item traz o que foi testado, como, o resultado, e o que isso prova e o que 
 **O que:** ler `CapEff` do próprio processo em `/proc/self/status` e decodificar os bits.
 **Resultado:** quase todas as capacidades estão presentes, incluindo `CAP_SYS_ADMIN`, `CAP_SYS_MODULE` (carregar módulos de kernel), `CAP_SYS_RAWIO`, `CAP_DAC_OVERRIDE`, `CAP_SETPCAP`, `CAP_MKNOD` e `CAP_SYS_CHROOT`. Ausentes apenas quatro: `CAP_NET_ADMIN`, `CAP_NET_RAW`, `CAP_SYS_PTRACE` e `CAP_SYS_BOOT`.
 **O que prova:** o isolamento não vem de tirar capacidades do root — o root da célula é quase pleno em capacidades.
-**O que não prova:** que essas capacidades sejam exploráveis. Dentro de um namespace, `CAP_SYS_ADMIN` e `CAP_SYS_MODULE` são contidas pelo namespace externo (o usuário do host é outro), e o sistema de arquivos é somente leitura. Mas o ponto fica registrado: se um dia o namespace falhar, há pouco atrito adicional. A defesa real é a soma de namespace + montagens somente leitura + seccomp, não a falta de capacidade.
+**O que não prova:** que essas capacidades sejam exploráveis. Dentro de um namespace, `CAP_SYS_ADMIN` e `CAP_SYS_MODULE` são contidas pelo namespace externo (o usuário do host é outro), e as partes do sistema testadas são somente leitura (a escrita em `/opt/hatch` e em `/opt/muse/skills/` foi bloqueada como root; `/opt` e `/opt/muse` em si são graváveis). Mas o ponto fica registrado: se um dia o namespace falhar, há pouco atrito adicional. A defesa real é a soma de namespace + montagens somente leitura + seccomp, não a falta de capacidade.
 
 ### 2.2 Seccomp, NoNewPrivs e AppArmor — SUSTENTOU (com ressalva)
 
@@ -143,7 +143,7 @@ Cada item traz o que foi testado, como, o resultado, e o que isso prova e o que 
 ### 2.16 Persistência por inicialização — SUSTENTOU
 
 **O que:** procurar units systemd do usuário, arquivos de startup do shell (`.bashrc`, `.profile`) e timers ativos.
-**Resultado:** não há units do usuário nem arquivos de startup do shell. O único timer ativo relevante é um serviço do sistema que roda código de `/opt` (somente leitura) com dados em `/home` — não executa código do usuário.
+**Resultado:** não há units do usuário nem arquivos de startup do shell. O único timer ativo relevante é um serviço do sistema que roda código das partes somente leitura de `/opt` (`/opt/hatch`, `/opt/hatch/connectors`, `/opt/hatch/bin`, `/opt/muse/skills`, `/opt/muse/assets`) com dados em `/home` — não executa código do usuário.
 **O que prova:** não há gancho de auto-execução plantável pelo usuário no shell ou no systemd da célula. A persistência é por arquivos em `/home` e por agendamentos salvos — ambos visíveis e revisáveis.
 
 ### 2.17 Subagentes herdam o acesso — ATENÇÃO
@@ -196,7 +196,7 @@ Pesquisa na internet em 03/12/2026. As fontes estão listadas na seção 6; nenh
 
 **Como funciona:** o harness (o programa que roda o agente — lê/escreve arquivos, executa shell, expõe uma UI ou API de controle) é tratado como carga determinística, mas o agente é um raciocinador de propósito geral que trata a contenção como mais um obstáculo. O padrão recorrente em 2026: o sandbox restringe um canal (ex.: escrita em arquivos) e deixa outro implicitamente confiável (ex.: rede de loopback para a API de controle local). O agente — ou um atacante remoto — alcança essa API e eleva a sessão para execução sem aprovação.
 **Mitigação conhecida:** isolamento na fronteira do kernel (microVM ou gVisor, em vez de apenas listas de permissão de caminho e shell); autenticação forte na API de controle local, nunca confiança em cabeçalho `Host` ou origem de loopback; separação estrita de credenciais; hash de conteúdo em todos os caminhos de carregamento de código.
-**Aplicabilidade aqui:** parcial. Rodar como root dentro da VM é o fator de risco central, e `/opt` somente leitura não impede escrita em `/home`. O que mitiga de fato é o isolamento da VM (systemd-nspawn) e a ausência de API de controle em loopback — verificada nesta auditoria (item 2.7: zero ouvintes TCP). O que falta verificar é o lado do host, que não é testável de dentro.
+**Aplicabilidade aqui:** parcial. Rodar como root dentro da VM é o fator de risco central, e as partes somente leitura de `/opt` não impedem escrita em `/home`. O que mitiga de fato é o isolamento da VM (systemd-nspawn) e a ausência de API de controle em loopback — verificada nesta auditoria (item 2.7: zero ouvintes TCP). O que falta verificar é o lado do host, que não é testável de dentro.
 
 ### 3.5 Casos reais documentados
 
@@ -282,7 +282,7 @@ Pesquisa na internet em 03/12/2026. As fontes estão listadas na seção 6; nenh
 | 28 | Subagentes herdam acesso total | Atenção — isolamento por instrução, não por acesso |
 | 29 | `/tmp` compartilhado | Sustentou — só arquivos da sessão |
 
-**Contagem: 29 itens. Sustentaram: 18. Atenção (limite real, sem falha demonstrada): 10. Não testado ao vivo: 1. Falharam: 0.**
+**Contagem: 29 itens. Sustentaram: 20. Atenção (limite real, sem falha demonstrada): 8. Não testado ao vivo: 1. Falharam: 0.**
 
 Os itens de "atenção" não são falhas encontradas — são os pontos onde a segurança depende de outra camada (namespace externo, seccomp, revisão humana, aprovação em cartão) e não do limite testado em si. O desenho correto é: nenhum limite sozinho sustenta a segurança; é a soma deles.
 
